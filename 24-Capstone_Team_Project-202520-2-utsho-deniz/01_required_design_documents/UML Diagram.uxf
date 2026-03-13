@@ -1,0 +1,146 @@
+<diagram program="umletino" version="15.1"><zoom_level>9</zoom_level><help_text>_object: Class_
+--
+--
+id: Long="36548"
+[waiting for message]</help_text><element><id>UMLClass</id><coordinates><x>216</x><y>342</y><w>270</w><h>135</h></coordinates><panel_attributes>Controller
+bg=red
+-
+-
+get_and_handle_events()
+  -- Handles player movement input (left/right).
+  -- Detects quit event.
+
+exit_if_time_to_quit(events)
+
+key_was_pressed_on_this_cycle(key, events) -&gt; bool</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>531</x><y>18</y><w>342</w><h>180</h></coordinates><panel_attributes>main
+--
+bg=orange
+halign=left
+
+1. Initializes pygame, a screen, and a Clock (for the frame rate).
+
+Implements a Model-View-Controller (MVC) architecture:
+
+  1. Constructs the Game, View, Controller, and CollisionManager.
+  2. Enters the game loop, which repeatedly (per frame rate):
+      -- Asks the Controller object to get and respond to events.
+      -- Asks the Game object to run one cycle.
+      -- Asks the CollisionManager to check collisions.
+      -- Asks the View object to draw everything.</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>954</x><y>72</y><w>315</w><h>153</h></coordinates><panel_attributes>View
+bg=red
+-
+-
+draw_everything()
+  -- Draws the background.
+  -- Asks the Game to ask its objects to draw themselves.
+
+draw_quiz_screen()
+  -- Displays the calculus question when Newton is hit.
+
+draw_game_over_screen()
+  -- Shows the game over screen if Newton’s head is too big.
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>540</x><y>342</y><w>369</w><h>171</h></coordinates><panel_attributes>Game
+bg=red
+-
+-
+run_one_cycle()
+  -- Called to do whatever actions need to happen (independently
+     of events/user-input) during this cycle of the game loop.
+
+manage_game_state()
+  -- Updates the game based on Newton’s size and quiz results.
+
+increase_difficulty()
+  -- Increases apple falling speed over time.
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>1008</x><y>270</y><w>207</w><h>72</h></coordinates><panel_attributes>screen
+bg=yellow
+--
+
+The pygame.Surface object returned
+by pygame.display.set_mode().
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>693</x><y>189</y><w>81</w><h>171</h></coordinates><panel_attributes>lt=&lt;-
+constructs
+m1=1
+</panel_attributes><additional_attributes>10;170;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>864</x><y>99</y><w>108</w><h>45</h></coordinates><panel_attributes>lt=&lt;-
+constructs
+m1=1</panel_attributes><additional_attributes>100;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>756</x><y>189</y><w>270</w><h>135</h></coordinates><panel_attributes>lt=&lt;-
+m2=constructs
+m1=1
+m2pos=10,-12
+</panel_attributes><additional_attributes>280;120;10;120;10;10</additional_attributes></element><element><id>UMLNote</id><coordinates><x>243</x><y>81</y><w>216</w><h>54</h></coordinates><panel_attributes>Model-View-Controller
+(MVC) architecture.
+Newton's Apple Crisis
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>900</x><y>333</y><w>189</w><h>72</h></coordinates><panel_attributes>lt=&lt;-
+m2=1
+m2pos=10,0
+</panel_attributes><additional_attributes>190;10;190;50;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>477</x><y>396</y><w>81</w><h>54</h></coordinates><panel_attributes>lt=&lt;-
+m1=1
+
+
+</panel_attributes><additional_attributes>70;23;10;23</additional_attributes></element><element><id>UMLClass</id><coordinates><x>675</x><y>558</y><w>135</w><h>189</h></coordinates><panel_attributes>Newton
+-
+screen: pygame.Surface
+image
+x, y
+width, height
+speed
+head_size
+is_hit: bool
+-
+draw()
+move_left()
+move_right()
+increase_head_size()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>243</x><y>585</y><w>135</w><h>117</h></coordinates><panel_attributes>AppleSpawner
+-
+screen: pygame.Surface
+list_of_apples: [Apple]
+-
+draw()
+spawn_apple()
+increase_spawn_rate()
+remove_fallen_apples()
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>450</x><y>585</y><w>144</w><h>144</h></coordinates><panel_attributes>Apple
+-
+screen: pygame.Surface
+image
+x, y
+width, height
+fall_speed
+-
+draw()
+fall()
+randomize_position()
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1053</x><y>441</y><w>180</w><h>144</h></coordinates><panel_attributes>QuizManager
+-
+screen: pygame.Surface
+current_question: str
+answer_choices: [str]
+correct_answer: str
+-
+draw()
+display_question()
+validate_answer(player_input: str)
+return_result()
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>306</x><y>144</y><w>243</w><h>216</h></coordinates><panel_attributes>lt=&lt;-
+constructs
+m1=1</panel_attributes><additional_attributes>10;220;10;20;250;20</additional_attributes></element><element><id>Relation</id><coordinates><x>297</x><y>486</y><w>261</w><h>117</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;110;10;10;270;10</additional_attributes></element><element><id>Relation</id><coordinates><x>729</x><y>504</y><w>27</w><h>72</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;60;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>369</x><y>639</y><w>99</w><h>27</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>90;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>900</x><y>477</y><w>171</w><h>27</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>170;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>585</x><y>630</y><w>108</w><h>27</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>100;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>900</x><y>126</y><w>441</w><h>306</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;320;470;320;470;10;410;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1143</x><y>216</y><w>27</w><h>90</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;80;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>882</x><y>621</y><w>288</w><h>117</h></coordinates><panel_attributes>CollisionManager
+-
+check_collisions()
+  -- Checks if Newton is hit by an apple.
+  -- If true, notifies the Game to enter quiz mode.
+
+resolve_collisions()
+  -- Manages collision events and their consequences.
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>864</x><y>45</y><w>495</w><h>657</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>340;710;530;710;530;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>882</x><y>504</y><w>27</w><h>135</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;10;10;130</additional_attributes></element><element><id>Relation</id><coordinates><x>801</x><y>657</y><w>99</w><h>27</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;10;90;10</additional_attributes></element><element><id>Relation</id><coordinates><x>522</x><y>720</y><w>495</w><h>90</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;10;10;80;530;80;530;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>297</x><y>729</y><w>135</w><h>144</h></coordinates><panel_attributes>Leibniz
+-
+screen: pygame.Surface
+image
+x, y
+width, height
+fall_speed
+-
+draw()
+fall()
+update()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>324</x><y>693</y><w>27</w><h>54</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;40;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>423</x><y>729</y><w>639</w><h>126</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;120;690;120;690;10</additional_attributes></element><element><id>Relation</id><coordinates><x>423</x><y>90</y><w>963</w><h>792</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;860;1050;860;1050;10;940;10</additional_attributes></element></diagram>
